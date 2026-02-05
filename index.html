@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Chess Roguelike Prototype</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+      :root {
+        --bg: #1c1f26;
+        --panel: #2a2f3a;
+        --accent: #f0c36a;
+        --text: #f4f4f4;
+        --muted: #b9c0cc;
+        --danger: #e06b6b;
+      }
+
+      html, body {
+        margin: 0;
+        padding: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: "Trebuchet MS", "Segoe UI", Arial, sans-serif;
+        height: 100%;
+      }
+
+      #app {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+        padding: 16px;
+      }
+
+      #gameCanvas {
+        width: min(96vw, 900px);
+        height: min(70vh, 600px);
+        border: 3px solid var(--panel);
+        background: #15171d;
+        border-radius: 12px;
+      }
+
+      #ui {
+        width: min(96vw, 900px);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        justify-content: center;
+      }
+
+      button {
+        background: var(--panel);
+        color: var(--text);
+        border: 2px solid #3a4150;
+        padding: 10px 14px;
+        border-radius: 10px;
+        cursor: pointer;
+        font-size: 16px;
+      }
+
+      button:hover {
+        border-color: var(--accent);
+      }
+
+      .primary {
+        background: var(--accent);
+        color: #2b2b2b;
+        border-color: #d4a94b;
+        font-weight: bold;
+      }
+
+      .danger {
+        background: var(--danger);
+        color: #2b2b2b;
+        border-color: #c75858;
+        font-weight: bold;
+      }
+
+      #status {
+        width: min(96vw, 900px);
+        text-align: center;
+        color: var(--muted);
+        min-height: 24px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="gameCanvas" width="900" height="600"></canvas>
+      <div id="ui"></div>
+      <div id="status"></div>
+    </div>
+
+    <script src="game.js"></script>
+  </body>
+</html>
