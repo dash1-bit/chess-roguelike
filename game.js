@@ -4,22 +4,238 @@ const ui = document.getElementById("ui");
 const statusEl = document.getElementById("status");
 
 /* =========================
+   TRANSLATIONS
+========================= */
+
+const STRINGS = {
+  en: {
+    langTitle: "Choose your language",
+    langSubtitle: "You can change it later on the title screen.",
+    titleName: "Chess Roguelike v2",
+    titleLine1: "Pick a path. Solve puzzles. Buy upgrades.",
+    titleLine2: "Reach the boss and survive the final streak.",
+    startRun: "Start Run",
+    changeLanguage: "Change Language",
+    mapTitle: "Map",
+    mapPrompt: "Choose your next challenge.",
+    puzzleTitle: "Puzzle",
+    bossPuzzleTitle: "Boss Puzzle",
+    puzzlePrompt: "Pick the best move before time runs out.",
+    timeLeft: "Time Left",
+    fiftyActive: "50/50 Active (first two disabled)",
+    correct: "Correct!",
+    wrong: "Wrong! -1 HP",
+    shopTitle: "Shop",
+    shopPrompt: "Spend coins to survive.",
+    hpButton: "+1 HP (5)",
+    timeButton: "+30s Next Puzzle (5)",
+    fiftyButton: "50/50 Next Puzzle (10)",
+    backToMap: "Back to Map",
+    notEnoughCoins: "Not enough coins.",
+    hpFull: "HP already full.",
+    purchasedHp: "Purchased! +1 HP.",
+    purchasedTime: "Purchased! Next puzzle +30s.",
+    purchasedFifty: "Purchased! 50/50 ready.",
+    restTitle: "Rest",
+    mysteryTitle: "Mystery",
+    restMsg: "Rested. +1 HP.",
+    restFull: "Rested, but already at max HP.",
+    foundCoins: "Found coins! +8 Coins.",
+    trap: "Trap! -1 HP, +3 Coins.",
+    resolving: "Resolving...",
+    continue: "Continue",
+    continueHint: "Click Continue to return to the map.",
+    bossTitle: "Boss",
+    bossIntro1: "Magnus is waiting...",
+    bossIntro2: "3 puzzles. 15 seconds each.",
+    beginBoss: "Begin Boss",
+    victory: "Victory",
+    gameOver: "Game Over",
+    finalScore: "Final Score",
+    yourRank: "Your Rank",
+    leaderboard: "Leaderboard",
+    restartRun: "Restart Run",
+    buffTime: "Next +30s",
+    buffFifty: "50/50 Ready",
+    boardMissing: "Board Image Missing",
+    missing: "Missing",
+    randomPath: "Random Path",
+    startLabel: "START",
+    youLabel: "YOU",
+    startLetter: "S",
+    hpLabel: "HP",
+    coinsLabel: "Coins",
+    res1: "Best: Qh2+ — improve and build pressure.",
+    res2: "Best: Nxf8+ — central jump with tactics.",
+    res3: "Best: Qg8+ — control the open file.",
+    res4: "Best: Bd8+ — attack continues.",
+    res5: "Best: Rg5 — classic sacrifice.",
+    res6: "Best: Qd5+ — tactical shot.",
+    bossRes1: "Best: Kb8 — decisive attack.",
+    bossRes2: "Best: Qf6+ — forcing line.",
+    bossRes3: "Best: Qg8+ — winning tactic."
+  },
+  es: {
+    langTitle: "Elige tu idioma",
+    langSubtitle: "Puedes cambiarlo luego en la pantalla de inicio.",
+    titleName: "Chess Roguelike v2",
+    titleLine1: "Elige un camino. Resuelve puzzles. Compra mejoras.",
+    titleLine2: "Llega al jefe y sobrevive la racha final.",
+    startRun: "Iniciar partida",
+    changeLanguage: "Cambiar idioma",
+    mapTitle: "Mapa",
+    mapPrompt: "Elige tu próximo desafío.",
+    puzzleTitle: "Puzzle",
+    bossPuzzleTitle: "Puzzle del jefe",
+    puzzlePrompt: "Elige la mejor jugada antes de que se acabe el tiempo.",
+    timeLeft: "Tiempo restante",
+    fiftyActive: "50/50 activo (las dos primeras deshabilitadas)",
+    correct: "¡Correcto!",
+    wrong: "¡Incorrecto! -1 HP",
+    shopTitle: "Tienda",
+    shopPrompt: "Gasta monedas para sobrevivir.",
+    hpButton: "+1 HP (5)",
+    timeButton: "+30s próximo puzzle (5)",
+    fiftyButton: "50/50 próximo puzzle (10)",
+    backToMap: "Volver al mapa",
+    notEnoughCoins: "No tienes suficientes monedas.",
+    hpFull: "HP ya está lleno.",
+    purchasedHp: "¡Comprado! +1 HP.",
+    purchasedTime: "¡Comprado! Próximo puzzle +30s.",
+    purchasedFifty: "¡Comprado! 50/50 listo.",
+    restTitle: "Descanso",
+    mysteryTitle: "Misterio",
+    restMsg: "Descansaste. +1 HP.",
+    restFull: "Descansaste, pero el HP ya está al máximo.",
+    foundCoins: "¡Monedas encontradas! +8 monedas.",
+    trap: "¡Trampa! -1 HP, +3 monedas.",
+    resolving: "Resolviendo...",
+    continue: "Continuar",
+    continueHint: "Haz clic en Continuar para volver al mapa.",
+    bossTitle: "Jefe",
+    bossIntro1: "Magnus te espera...",
+    bossIntro2: "3 puzzles. 15 segundos cada uno.",
+    beginBoss: "Iniciar jefe",
+    victory: "Victoria",
+    gameOver: "Fin del juego",
+    finalScore: "Puntuación final",
+    yourRank: "Tu puesto",
+    leaderboard: "Tabla de posiciones",
+    restartRun: "Reiniciar partida",
+    buffTime: "Próximo +30s",
+    buffFifty: "50/50 listo",
+    boardMissing: "Falta la imagen del tablero",
+    missing: "Falta",
+    randomPath: "Ruta aleatoria",
+    startLabel: "INICIO",
+    youLabel: "TÚ",
+    startLetter: "I",
+    hpLabel: "HP",
+    coinsLabel: "Monedas",
+    res1: "Mejor: Qh2+ — mejora y crea presión.",
+    res2: "Mejor: Nxf8+ — salto central con táctica.",
+    res3: "Mejor: Qg8+ — controla la columna abierta.",
+    res4: "Mejor: Bd8+ — el ataque continúa.",
+    res5: "Mejor: Rg5 — sacrificio clásico.",
+    res6: "Mejor: Qd5+ — golpe táctico.",
+    bossRes1: "Mejor: Kb8 — ataque decisivo.",
+    bossRes2: "Mejor: Qf6+ — línea forzada.",
+    bossRes3: "Mejor: Qg8+ — táctica ganadora."
+  },
+  sr: {
+    langTitle: "Izaberite jezik",
+    langSubtitle: "Kasnije ga možete promeniti na početnom ekranu.",
+    titleName: "Chess Roguelike v2",
+    titleLine1: "Izaberi put. Rešavaj zagonetke. Kupi nadogradnje.",
+    titleLine2: "Stigni do bosa i preživi završni niz.",
+    startRun: "Započni rundu",
+    changeLanguage: "Promeni jezik",
+    mapTitle: "Mapa",
+    mapPrompt: "Izaberi sledeći izazov.",
+    puzzleTitle: "Zagonetka",
+    bossPuzzleTitle: "Zagonetka bosa",
+    puzzlePrompt: "Izaberi najbolji potez pre isteka vremena.",
+    timeLeft: "Preostalo vreme",
+    fiftyActive: "50/50 aktivan (prve dve su onemogućene)",
+    correct: "Tačno!",
+    wrong: "Netačno! -1 HP",
+    shopTitle: "Prodavnica",
+    shopPrompt: "Troši novčiće da preživiš.",
+    hpButton: "+1 HP (5)",
+    timeButton: "+30s sledeća zagonetka (5)",
+    fiftyButton: "50/50 sledeća zagonetka (10)",
+    backToMap: "Nazad na mapu",
+    notEnoughCoins: "Nema dovoljno novčića.",
+    hpFull: "HP je već pun.",
+    purchasedHp: "Kupljeno! +1 HP.",
+    purchasedTime: "Kupljeno! Sledeća zagonetka +30s.",
+    purchasedFifty: "Kupljeno! 50/50 spreman.",
+    restTitle: "Odmor",
+    mysteryTitle: "Misterija",
+    restMsg: "Odmorio si se. +1 HP.",
+    restFull: "Odmorio si se, ali HP je već maksimum.",
+    foundCoins: "Nađeni novčići! +8 novčića.",
+    trap: "Zamka! -1 HP, +3 novčića.",
+    resolving: "Rešava se...",
+    continue: "Nastavi",
+    continueHint: "Klikni Nastavi da se vratiš na mapu.",
+    bossTitle: "Bos",
+    bossIntro1: "Magnus te čeka...",
+    bossIntro2: "3 zagonetke. 15 sekundi svaka.",
+    beginBoss: "Započni bosa",
+    victory: "Pobeda",
+    gameOver: "Kraj igre",
+    finalScore: "Konačni rezultat",
+    yourRank: "Tvoj rang",
+    leaderboard: "Tabela rezultata",
+    restartRun: "Pokreni ponovo",
+    buffTime: "Sledeća +30s",
+    buffFifty: "50/50 spreman",
+    boardMissing: "Nedostaje slika table",
+    missing: "Nedostaje",
+    randomPath: "Nasumični put",
+    startLabel: "POČETAK",
+    youLabel: "TI",
+    startLetter: "P",
+    hpLabel: "HP",
+    coinsLabel: "Novčići",
+    res1: "Najbolje: Qh2+ — poboljšaj i pojačaj pritisak.",
+    res2: "Najbolje: Nxf8+ — skok u centar sa taktikom.",
+    res3: "Najbolje: Qg8+ — kontrola otvorene linije.",
+    res4: "Najbolje: Bd8+ — napad se nastavlja.",
+    res5: "Najbolje: Rg5 — klasična žrtva.",
+    res6: "Najbolje: Qd5+ — taktički udarac.",
+    bossRes1: "Najbolje: Kb8 — odlučujući napad.",
+    bossRes2: "Najbolje: Qf6+ — forsirana linija.",
+    bossRes3: "Najbolje: Qg8+ — dobitna taktika."
+  }
+};
+
+const LANGUAGE_LABELS = {
+  en: "English",
+  sr: "Srpski",
+  es: "Español"
+};
+
+const RANDOM_TOOLTIP = "Random Path! Let luck choose your next challenge.";
+
+/* =========================
    DATA
 ========================= */
 
 const puzzles = [
-  { id: 1, answers: ["Qh7+", "Nf3", "Re1", "Bb5+"], correctIndex: 2 },
-  { id: 2, answers: ["g3", "O-O", "Qd2", "Nd5"], correctIndex: 3 },
-  { id: 3, answers: ["Be6", "Qe2", "Rc1", "Bxf7+"], correctIndex: 2 },
-  { id: 4, answers: ["Kh1", "Qb3", "Re8", "Ng5"], correctIndex: 3 },
-  { id: 5, answers: ["Qd8+", "g4", "Bxh7+", "Ne5"], correctIndex: 2 },
-  { id: 6, answers: ["Qf7+", "Nc3", "Qe6", "Bxf7+"], correctIndex: 3 }
+  { id: 1, boardImage: "images/puzzle1.png", answers: ["Qh1+", "Qh2+", "Qxg5", "Rxf2"], correctIndex: 1, resolutionKey: "res1" },
+  { id: 2, boardImage: "images/puzzle2.png", answers: ["Qxf8", "Bxh6", "Nxf8+", "h3"], correctIndex: 2, resolutionKey: "res2" },
+  { id: 3, boardImage: "images/puzzle3.png", answers: ["Nf5", "Ng8", "Qg8+", "Ng4"], correctIndex: 2, resolutionKey: "res3" },
+  { id: 4, boardImage: "images/puzzle4.png", answers: ["Ng2+", "Rf5", "Bd8+", "Nf5+"], correctIndex: 2, resolutionKey: "res4" },
+  { id: 5, boardImage: "images/puzzle5.png", answers: ["R2a4", "Rg5", "Rxf2+", "gxf6"], correctIndex: 1, resolutionKey: "res5" },
+  { id: 6, boardImage: "images/puzzle6.png", answers: ["Qxf2", "Rg1+", "Qd5+", "Rg6"], correctIndex: 2, resolutionKey: "res6" }
 ];
 
 const bossPuzzles = [
-  { id: "B1", answers: ["Qh4+", "Rd1", "Qe8", "Bxf7+"], correctIndex: 2 },
-  { id: "B2", answers: ["Ng5", "Re2", "Qf8", "Qh7+"], correctIndex: 3 },
-  { id: "B3", answers: ["Bb5+", "Kh1", "Re8", "Qd7"], correctIndex: 2 }
+  { id: "B1", boardImage: "images/boss1.png", answers: ["g3", "Kb8", "Kd7", "Kd8"], correctIndex: 1, resolutionKey: "bossRes1" },
+  { id: "B2", boardImage: "images/boss2.png", answers: ["Qxd1", "Qe7+", "Qf6+", "Qe5+"], correctIndex: 2, resolutionKey: "bossRes2" },
+  { id: "B3", boardImage: "images/boss3.png", answers: ["Nf5", "Ng8", "Qg8+", "Ng4"], correctIndex: 2, resolutionKey: "bossRes3" }
 ];
 
 const mapNodes = [
@@ -57,12 +273,23 @@ const fakePlayers = [
   { name: "PawnStorm", score: 160 }
 ];
 
+const boardImages = {};
+
+const MAP = {
+  area: { x: 80, y: 140, width: 740, height: 360 },
+  rows: 6,
+  cols: 5,
+  maxRow: 4,
+  startCol: 2
+};
+
 /* =========================
    STATE
 ========================= */
 
 const state = {
-  screen: "title",
+  screen: "language",
+  language: "en",
   hp: 3,
   maxHp: 5,
   coins: 5,
@@ -76,6 +303,7 @@ const state = {
   timeLeft: 30,
   timerId: null,
   feedback: "",
+  lastResolution: "",
   feedbackTimer: null,
   delayTimer: null,
   inputLocked: false,
@@ -84,12 +312,20 @@ const state = {
   activeFiftyFifty: false,
   bossDefeated: false,
   finalScore: 0,
-  leaderboard: null
+  leaderboard: null,
+  eventMessage: "",
+  canProceed: false,
+  animTime: 0,
+  randomSeed: 7
 };
 
 /* =========================
    HELPERS
 ========================= */
+
+function t(key) {
+  return (STRINGS[state.language] && STRINGS[state.language][key]) || STRINGS.en[key] || key;
+}
 
 function setStatus(text) {
   statusEl.textContent = text || "";
@@ -116,6 +352,15 @@ function setScreen(screen) {
   }
   state.screen = screen;
   setStatus("");
+
+  if (screen !== "rest" && screen !== "mystery") {
+    state.eventMessage = "";
+    state.canProceed = false;
+  }
+  if (screen !== "puzzle") {
+    state.lastResolution = "";
+  }
+
   renderButtons();
   render();
 }
@@ -133,6 +378,7 @@ function resetRun() {
   state.currentPuzzle = null;
   state.timeLeft = 30;
   state.feedback = "";
+  state.lastResolution = "";
   state.inputLocked = false;
   state.nextTimeBonus = 0;
   state.fiftyFifty = false;
@@ -140,6 +386,9 @@ function resetRun() {
   state.bossDefeated = false;
   state.finalScore = 0;
   state.leaderboard = null;
+  state.eventMessage = "";
+  state.canProceed = false;
+  state.randomSeed = 7;
 }
 
 function score() {
@@ -184,6 +433,11 @@ function getAvailableNodes() {
    GAME FLOW
 ========================= */
 
+function setLanguage(lang) {
+  state.language = lang;
+  setScreen("title");
+}
+
 function startRun() {
   resetRun();
   setScreen("map");
@@ -208,6 +462,7 @@ function startNormalPuzzle() {
   state.currentPuzzle = puzzle;
   state.activeFiftyFifty = consumeFiftyFifty();
   state.feedback = "";
+  state.lastResolution = "";
   state.inputLocked = false;
 
   const baseTime = 30;
@@ -228,6 +483,7 @@ function startBossPuzzle() {
   state.currentPuzzle = puzzle;
   state.activeFiftyFifty = consumeFiftyFifty();
   state.feedback = "";
+  state.lastResolution = "";
   state.inputLocked = false;
 
   const baseTime = 15;
@@ -242,11 +498,13 @@ function handleAnswer(isCorrect) {
 
   clearTimers();
 
+  state.lastResolution = state.currentPuzzle?.resolutionKey ? t(state.currentPuzzle.resolutionKey) : "";
+
   if (!isCorrect) {
     state.hp -= 1;
-    state.feedback = "Wrong! -1 HP";
+    state.feedback = t("wrong");
   } else {
-    state.feedback = "Correct!";
+    state.feedback = t("correct");
   }
 
   renderButtons();
@@ -275,43 +533,53 @@ function handleAnswer(isCorrect) {
   }, 800);
 }
 
+function beginEventDelay() {
+  state.canProceed = false;
+  state.delayTimer = setTimeout(() => {
+    state.canProceed = true;
+    renderButtons();
+    render();
+  }, 1000);
+}
+
 function startRest() {
-  setScreen("rest");
   const before = state.hp;
   state.hp = Math.min(state.maxHp, state.hp + 1);
 
   if (state.hp > before) {
-    setStatus("Rested. +1 HP.");
+    state.eventMessage = t("restMsg");
   } else {
-    setStatus("Rested, but already at max HP.");
+    state.eventMessage = t("restFull");
   }
 
-  state.delayTimer = setTimeout(() => {
-    setScreen("map");
-  }, 1000);
+  setScreen("rest");
+  beginEventDelay();
 }
 
 function startMystery(nodeId) {
-  setScreen("mystery");
   const idx = mysteryOrder.indexOf(nodeId);
   const isA = idx % 2 === 0;
 
   if (isA) {
     state.coins += 8;
-    setStatus("Found coins! +8 Coins.");
+    state.eventMessage = t("foundCoins");
   } else {
     state.hp -= 1;
     state.coins += 3;
-    setStatus("Trap! -1 HP, +3 Coins.");
+    state.eventMessage = t("trap");
   }
 
-  state.delayTimer = setTimeout(() => {
-    if (state.hp <= 0) {
-      endRun(false);
-    } else {
-      setScreen("map");
-    }
-  }, 1000);
+  setScreen("mystery");
+  beginEventDelay();
+}
+
+function proceedAfterEvent() {
+  if (!state.canProceed) return;
+  if (state.screen === "mystery" && state.hp <= 0) {
+    endRun(false);
+  } else {
+    setScreen("map");
+  }
 }
 
 function endRun(victory) {
@@ -326,30 +594,30 @@ function endRun(victory) {
 ========================= */
 
 function buyHp() {
-  if (state.coins < 5) return setStatus("Not enough coins.");
-  if (state.hp >= state.maxHp) return setStatus("HP already full.");
+  if (state.coins < 5) return setStatus(t("notEnoughCoins"));
+  if (state.hp >= state.maxHp) return setStatus(t("hpFull"));
   state.coins -= 5;
   state.hp += 1;
-  setStatus("Purchased! +1 HP.");
+  setStatus(t("purchasedHp"));
   render();
   renderButtons();
 }
 
 function buyTimeBonus() {
-  if (state.coins < 5) return setStatus("Not enough coins.");
+  if (state.coins < 5) return setStatus(t("notEnoughCoins"));
   state.coins -= 5;
   state.nextTimeBonus += 30;
-  setStatus("Purchased! Next puzzle +30s.");
+  setStatus(t("purchasedTime"));
   render();
   renderButtons();
 }
 
 function buyFiftyFifty() {
-  if (state.coins < 10) return setStatus("Not enough coins.");
-  if (state.fiftyFifty) return setStatus("50/50 already ready.");
+  if (state.coins < 10) return setStatus(t("notEnoughCoins"));
+  if (state.fiftyFifty) return setStatus(t("purchasedFifty"));
   state.coins -= 10;
   state.fiftyFifty = true;
-  setStatus("Purchased! 50/50 ready.");
+  setStatus(t("purchasedFifty"));
   render();
   renderButtons();
 }
@@ -395,43 +663,50 @@ function buildLeaderboard(playerScore) {
 function renderButtons() {
   ui.innerHTML = "";
 
+  if (state.screen === "language") {
+    addButton(LANGUAGE_LABELS.en, "primary", () => setLanguage("en"));
+    addButton(LANGUAGE_LABELS.sr, "", () => setLanguage("sr"));
+    addButton(LANGUAGE_LABELS.es, "", () => setLanguage("es"));
+  }
+
   if (state.screen === "title") {
-    addButton("Start Run", "primary", () => startRun());
+    addButton(t("startRun"), "primary", () => startRun());
+    addButton(t("changeLanguage"), "", () => setScreen("language"));
   }
 
   if (state.screen === "map") {
-    const available = getAvailableNodes();
-    available.forEach((node) => {
-      const label = `${typeName(node.type)} (Lane ${node.col + 1})`;
-      addButton(label, "primary", () => selectNode(node.id));
-    });
+    addButton(t("randomPath"), "primary", () => chooseRandomPath(), false, RANDOM_TOOLTIP);
   }
 
   if (state.screen === "puzzle") {
     const p = state.currentPuzzle;
     p.answers.forEach((ans, idx) => {
-      const disabled = state.inputLocked || (state.activeFiftyFifty && idx < 2);
+      const disabled = state.inputLocked || (state.activeFiftyFifty && (idx === 0 || idx === 3));
       addButton(ans, "", () => handleAnswer(idx === p.correctIndex), disabled);
     });
   }
 
   if (state.screen === "shop") {
-    addButton("+1 HP (5)", "primary", () => buyHp(), state.coins < 5 || state.hp >= state.maxHp);
-    addButton("+30s Next Puzzle (5)", "", () => buyTimeBonus(), state.coins < 5);
-    addButton("50/50 Next Puzzle (10)", "", () => buyFiftyFifty(), state.coins < 10 || state.fiftyFifty);
-    addButton("Back to Map", "", () => setScreen("map"));
+    addButton(t("hpButton"), "primary", () => buyHp(), state.coins < 5 || state.hp >= state.maxHp);
+    addButton(t("timeButton"), "", () => buyTimeBonus(), state.coins < 5);
+    addButton(t("fiftyButton"), "", () => buyFiftyFifty(), state.coins < 10 || state.fiftyFifty);
+    addButton(t("backToMap"), "", () => setScreen("map"));
+  }
+
+  if (state.screen === "rest" || state.screen === "mystery") {
+    addButton(t("continue"), "primary", () => proceedAfterEvent(), !state.canProceed);
   }
 
   if (state.screen === "bossIntro") {
-    addButton("Begin Boss", "danger", () => startBossSequence());
+    addButton(t("beginBoss"), "danger", () => startBossSequence());
   }
 
   if (state.screen === "final") {
-    addButton("Restart Run", "primary", () => setScreen("title"));
+    addButton(t("restartRun"), "primary", () => setScreen("title"));
   }
 }
 
-function addButton(text, className, onClick, disabled = false) {
+function addButton(text, className, onClick, disabled = false, title = "") {
   const btn = document.createElement("button");
   btn.textContent = text;
   if (className) btn.classList.add(className);
@@ -439,12 +714,15 @@ function addButton(text, className, onClick, disabled = false) {
     btn.disabled = true;
     btn.classList.add("disabled");
   }
+  if (title) {
+    btn.title = title;
+  }
   btn.onclick = onClick;
   ui.appendChild(btn);
 }
 
 /* =========================
-   RENDERING
+   MAP + BOARD HELPERS
 ========================= */
 
 const typeColors = {
@@ -455,14 +733,102 @@ const typeColors = {
   B: "#ff6b6b"
 };
 
-function typeName(type) {
-  if (type === "P") return "Puzzle";
-  if (type === "$") return "Shop";
-  if (type === "R") return "Rest";
-  if (type === "?") return "Mystery";
-  if (type === "B") return "Boss";
-  return "Unknown";
+function getMapLayout() {
+  const rowGap = MAP.area.height / (MAP.rows - 1);
+  const colGap = MAP.area.width / (MAP.cols - 1);
+  return {
+    rowGap,
+    colGap,
+    toScreen(displayRow, col) {
+      return {
+        x: MAP.area.x + col * colGap,
+        y: MAP.area.y + displayRow * rowGap
+      };
+    }
+  };
 }
+
+function nodeScreenPos(node, layout) {
+  const displayRow = MAP.maxRow - node.row;
+  return layout.toScreen(displayRow, node.col);
+}
+
+function startScreenPos(layout) {
+  const displayRow = MAP.maxRow + 1;
+  return layout.toScreen(displayRow, MAP.startCol);
+}
+
+function drawPlayerMarker(x, y) {
+  ctx.strokeStyle = "#f0c36a";
+  ctx.lineWidth = 4;
+  ctx.beginPath();
+  ctx.arc(x, y, 22, 0, Math.PI * 2);
+  ctx.stroke();
+
+  ctx.fillStyle = "#f0c36a";
+  ctx.font = "12px Trebuchet MS";
+  ctx.fillText(t("youLabel"), x - 13, y - 26);
+}
+
+function drawBoardPlaceholder(x, y, size) {
+  ctx.fillStyle = "#242a34";
+  ctx.fillRect(x, y, size, size);
+
+  const cell = size / 8;
+  for (let r = 0; r < 8; r++) {
+    for (let c = 0; c < 8; c++) {
+      const isLight = (r + c) % 2 === 0;
+      ctx.fillStyle = isLight ? "#d9d9d9" : "#6b6b6b";
+      ctx.fillRect(x + c * cell, y + r * cell, cell, cell);
+    }
+  }
+
+  ctx.fillStyle = "#111";
+  ctx.font = "16px Trebuchet MS";
+  ctx.fillText(t("boardMissing"), x + 90, y + size + 28);
+}
+
+function drawBoardImage(puzzle) {
+  const x = 120;
+  const y = 170;
+  const size = 360;
+
+  const entry = boardImages[puzzle.id];
+  if (entry && entry.ready) {
+    ctx.drawImage(entry.img, x, y, size, size);
+    return;
+  }
+
+  drawBoardPlaceholder(x, y, size);
+
+  if (entry && entry.error) {
+    ctx.fillStyle = "#ff6b6b";
+    ctx.font = "14px Trebuchet MS";
+    ctx.fillText(`${t("missing")}: ${entry.path}`, x, y - 10);
+  }
+}
+
+function preloadBoards() {
+  const all = [...puzzles, ...bossPuzzles];
+  all.forEach((p) => {
+    if (!p.boardImage) return;
+    const img = new Image();
+    boardImages[p.id] = { img, ready: false, error: false, path: p.boardImage };
+    img.onload = () => {
+      boardImages[p.id].ready = true;
+      render();
+    };
+    img.onerror = () => {
+      boardImages[p.id].error = true;
+      render();
+    };
+    img.src = p.boardImage;
+  });
+}
+
+/* =========================
+   RENDERING
+========================= */
 
 function drawHeader(title) {
   ctx.fillStyle = "#1f232b";
@@ -475,12 +841,12 @@ function drawHeader(title) {
 function drawStats() {
   ctx.fillStyle = "#c1c7d3";
   ctx.font = "18px Trebuchet MS";
-  ctx.fillText(`HP: ${state.hp}`, 640, 40);
-  ctx.fillText(`Coins: ${state.coins}`, 740, 40);
+  ctx.fillText(`${t("hpLabel")}: ${state.hp}`, 640, 40);
+  ctx.fillText(`${t("coinsLabel")}: ${state.coins}`, 740, 40);
 
   let buffText = [];
-  if (state.nextTimeBonus > 0) buffText.push("Next +30s");
-  if (state.fiftyFifty) buffText.push("50/50 Ready");
+  if (state.nextTimeBonus > 0) buffText.push(t("buffTime"));
+  if (state.fiftyFifty) buffText.push(t("buffFifty"));
   if (buffText.length > 0) {
     ctx.fillStyle = "#9fb3d1";
     ctx.font = "14px Trebuchet MS";
@@ -488,48 +854,32 @@ function drawStats() {
   }
 }
 
-function drawBoard() {
-  const x = 120;
-  const y = 170;
-  const size = 360;
-  const cell = size / 8;
+function drawEventMessage() {
+  ctx.fillStyle = "#f2f2f2";
+  ctx.font = "20px Trebuchet MS";
+  ctx.fillText(state.eventMessage, 24, 160);
 
-  ctx.fillStyle = "#242a34";
-  ctx.fillRect(x, y, size, size);
-
-  for (let r = 0; r < 8; r++) {
-    for (let c = 0; c < 8; c++) {
-      const isLight = (r + c) % 2 === 0;
-      ctx.fillStyle = isLight ? "#d9d9d9" : "#6b6b6b";
-      ctx.fillRect(x + c * cell, y + r * cell, cell, cell);
-    }
-  }
-
-  ctx.fillStyle = "#111";
+  ctx.fillStyle = "#c1c7d3";
   ctx.font = "16px Trebuchet MS";
-  const label = state.puzzleMode === "boss" ? "Boss Puzzle" : "Puzzle";
-  ctx.fillText(label, x + 10, y + size + 28);
+  const hint = state.canProceed ? t("continueHint") : t("resolving");
+  ctx.fillText(hint, 24, 190);
 }
 
 function drawMap() {
-  const mapArea = { x: 80, y: 150, width: 740, height: 320 };
-  const rows = 5;
-  const cols = 5;
-  const rowGap = mapArea.height / (rows - 1);
-  const colGap = mapArea.width / (cols - 1);
-
-  const pos = (node) => ({
-    x: mapArea.x + node.col * colGap,
-    y: mapArea.y + node.row * rowGap
-  });
+  const layout = getMapLayout();
+  const start = startScreenPos(layout);
+  const pulse = (Math.sin(state.animTime / 200) + 1) / 2;
+  const ringRadius = 18 + 6 * pulse;
+  const ringAlpha = 0.2 + 0.6 * pulse;
 
   ctx.strokeStyle = "#3a4150";
   ctx.lineWidth = 3;
+
   mapNodes.forEach((n) => {
     n.connections.forEach((id) => {
       const to = nodeById[id];
-      const a = pos(n);
-      const b = pos(to);
+      const a = nodeScreenPos(n, layout);
+      const b = nodeScreenPos(to, layout);
       ctx.beginPath();
       ctx.moveTo(a.x, a.y);
       ctx.lineTo(b.x, b.y);
@@ -537,13 +887,42 @@ function drawMap() {
     });
   });
 
+  mapNodes
+    .filter((n) => n.row === 0)
+    .forEach((n) => {
+      const b = nodeScreenPos(n, layout);
+      ctx.beginPath();
+      ctx.moveTo(start.x, start.y);
+      ctx.lineTo(b.x, b.y);
+      ctx.stroke();
+    });
+
+  ctx.fillStyle = "#f0c36a";
+  ctx.beginPath();
+  ctx.arc(start.x, start.y, 14, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.fillStyle = "#111";
+  ctx.font = "12px Trebuchet MS";
+  ctx.fillText(t("startLetter"), start.x - 4, start.y + 4);
+  ctx.fillStyle = "#c1c7d3";
+  ctx.fillText(t("startLabel"), start.x - 24, start.y + 28);
+
   const availableIds = new Set(getAvailableNodes().map((n) => n.id));
 
   mapNodes.forEach((n) => {
-    const p = pos(n);
+    const p = nodeScreenPos(n, layout);
     const color = typeColors[n.type] || "#fff";
     const visited = state.visited.includes(n.id);
     const available = availableIds.has(n.id);
+
+    if (available) {
+      ctx.strokeStyle = `rgba(240, 195, 106, ${ringAlpha})`;
+      ctx.lineWidth = 6;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, ringRadius, 0, Math.PI * 2);
+      ctx.stroke();
+    }
 
     ctx.beginPath();
     ctx.fillStyle = color;
@@ -556,118 +935,129 @@ function drawMap() {
       ctx.stroke();
     }
 
-    if (available) {
-      ctx.strokeStyle = "#f0c36a";
-      ctx.lineWidth = 4;
-      ctx.stroke();
-    }
-
     ctx.fillStyle = "#111";
     ctx.font = "14px Trebuchet MS";
     ctx.fillText(n.type, p.x - 4, p.y + 5);
   });
+
+  if (state.currentNodeId) {
+    const current = nodeById[state.currentNodeId];
+    const p = nodeScreenPos(current, layout);
+    drawPlayerMarker(p.x, p.y);
+  } else {
+    drawPlayerMarker(start.x, start.y);
+  }
 }
 
 function render() {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-  if (state.screen === "title") {
-    drawHeader("Chess Roguelike v2");
-    ctx.fillStyle = "#f2f2f2";
-    ctx.font = "20px Trebuchet MS";
-    ctx.fillText("Pick a path. Solve puzzles. Buy upgrades.", 24, 130);
+  if (state.screen === "language") {
+    drawHeader(t("langTitle"));
     ctx.fillStyle = "#c1c7d3";
     ctx.font = "18px Trebuchet MS";
-    ctx.fillText("Reach the boss and survive the final streak.", 24, 165);
+    ctx.fillText(t("langSubtitle"), 24, 140);
+  }
+
+  if (state.screen === "title") {
+    drawHeader(t("titleName"));
+    ctx.fillStyle = "#f2f2f2";
+    ctx.font = "20px Trebuchet MS";
+    ctx.fillText(t("titleLine1"), 24, 130);
+    ctx.fillStyle = "#c1c7d3";
+    ctx.font = "18px Trebuchet MS";
+    ctx.fillText(t("titleLine2"), 24, 165);
   }
 
   if (state.screen === "map") {
-    drawHeader("Map");
+    drawHeader(t("mapTitle"));
     drawStats();
     ctx.fillStyle = "#f2f2f2";
     ctx.font = "20px Trebuchet MS";
-    ctx.fillText("Choose your next node.", 24, 130);
+    ctx.fillText(t("mapPrompt"), 24, 130);
     drawMap();
   }
 
   if (state.screen === "puzzle") {
-    const header = state.puzzleMode === "boss" ? "Boss Puzzle" : "Puzzle";
+    const header = state.puzzleMode === "boss" ? t("bossPuzzleTitle") : t("puzzleTitle");
     drawHeader(header);
     drawStats();
 
     ctx.fillStyle = "#f2f2f2";
     ctx.font = "20px Trebuchet MS";
-    ctx.fillText("Pick the best move before time runs out.", 24, 130);
+    ctx.fillText(t("puzzlePrompt"), 24, 130);
 
-    drawBoard();
+    drawBoardImage(state.currentPuzzle);
 
     ctx.fillStyle = "#f0c36a";
     ctx.font = "24px Trebuchet MS";
-    ctx.fillText(`Time Left: ${state.timeLeft}s`, 560, 210);
+    ctx.fillText(`${t("timeLeft")}: ${state.timeLeft}s`, 520, 210);
 
     if (state.activeFiftyFifty) {
       ctx.fillStyle = "#9fb3d1";
       ctx.font = "16px Trebuchet MS";
-      ctx.fillText("50/50 Active (first two disabled)", 520, 250);
+      ctx.fillText(t("fiftyActive"), 520, 250);
     }
 
     if (state.feedback) {
-      ctx.fillStyle = state.feedback.includes("Wrong") ? "#ff6b6b" : "#7fe08a";
+      ctx.fillStyle = state.feedback === t("wrong") ? "#ff6b6b" : "#7fe08a";
       ctx.font = "24px Trebuchet MS";
       ctx.fillText(state.feedback, 520, 300);
+
+      if (state.lastResolution) {
+        ctx.fillStyle = "#c1c7d3";
+        ctx.font = "16px Trebuchet MS";
+        ctx.fillText(state.lastResolution, 520, 330);
+      }
     }
   }
 
   if (state.screen === "shop") {
-    drawHeader("Shop");
+    drawHeader(t("shopTitle"));
     drawStats();
     ctx.fillStyle = "#f2f2f2";
     ctx.font = "20px Trebuchet MS";
-    ctx.fillText("Spend coins to survive.", 24, 130);
+    ctx.fillText(t("shopPrompt"), 24, 130);
   }
 
   if (state.screen === "rest") {
-    drawHeader("Rest");
+    drawHeader(t("restTitle"));
     drawStats();
-    ctx.fillStyle = "#f2f2f2";
-    ctx.font = "20px Trebuchet MS";
-    ctx.fillText("Catching your breath...", 24, 130);
+    drawEventMessage();
   }
 
   if (state.screen === "mystery") {
-    drawHeader("Mystery");
+    drawHeader(t("mysteryTitle"));
     drawStats();
-    ctx.fillStyle = "#f2f2f2";
-    ctx.font = "20px Trebuchet MS";
-    ctx.fillText("A strange room awaits...", 24, 130);
+    drawEventMessage();
   }
 
   if (state.screen === "bossIntro") {
-    drawHeader("Boss");
+    drawHeader(t("bossTitle"));
     drawStats();
     ctx.fillStyle = "#f2f2f2";
     ctx.font = "22px Trebuchet MS";
-    ctx.fillText("Magnus is waiting...", 24, 140);
+    ctx.fillText(t("bossIntro1"), 24, 140);
     ctx.fillStyle = "#c1c7d3";
     ctx.font = "18px Trebuchet MS";
-    ctx.fillText("3 puzzles. 15 seconds each.", 24, 175);
+    ctx.fillText(t("bossIntro2"), 24, 175);
   }
 
   if (state.screen === "final") {
-    const title = state.bossDefeated ? "Victory" : "Game Over";
+    const title = state.bossDefeated ? t("victory") : t("gameOver");
     drawHeader(title);
 
     ctx.fillStyle = "#f2f2f2";
     ctx.font = "22px Trebuchet MS";
-    ctx.fillText(`Final Score: ${state.finalScore}`, 24, 130);
+    ctx.fillText(`${t("finalScore")}: ${state.finalScore}`, 24, 130);
 
     ctx.fillStyle = "#c1c7d3";
     ctx.font = "18px Trebuchet MS";
-    ctx.fillText(`Your Rank: #${state.leaderboard.rank}`, 24, 160);
+    ctx.fillText(`${t("yourRank")}: #${state.leaderboard.rank}`, 24, 160);
 
     ctx.fillStyle = "#f0c36a";
     ctx.font = "18px Trebuchet MS";
-    ctx.fillText("Leaderboard", 24, 205);
+    ctx.fillText(t("leaderboard"), 24, 205);
 
     const startY = 235;
     state.leaderboard.view.forEach((e, i) => {
@@ -679,4 +1069,67 @@ function render() {
   }
 }
 
-setScreen("title");
+/* =========================
+   MAP CLICK + RANDOM PATH
+========================= */
+
+function getCanvasPoint(evt) {
+  const rect = canvas.getBoundingClientRect();
+  const scaleX = canvas.width / rect.width;
+  const scaleY = canvas.height / rect.height;
+  return {
+    x: (evt.clientX - rect.left) * scaleX,
+    y: (evt.clientY - rect.top) * scaleY
+  };
+}
+
+function handleCanvasClick(evt) {
+  if (state.screen !== "map") return;
+
+  const point = getCanvasPoint(evt);
+  const available = getAvailableNodes();
+  const layout = getMapLayout();
+
+  for (const node of available) {
+    const p = nodeScreenPos(node, layout);
+    const dx = point.x - p.x;
+    const dy = point.y - p.y;
+    if (Math.sqrt(dx * dx + dy * dy) <= 18) {
+      selectNode(node.id);
+      return;
+    }
+  }
+}
+
+function chooseRandomPath() {
+  const available = getAvailableNodes();
+  if (available.length === 0) return;
+  state.randomSeed = (state.randomSeed * 1103515245 + 12345) % 2147483647;
+  const index = state.randomSeed % available.length;
+  selectNode(available[index].id);
+}
+
+canvas.addEventListener("click", handleCanvasClick);
+
+/* =========================
+   ANIMATION LOOP
+========================= */
+
+function startAnimationLoop() {
+  function tick(time) {
+    state.animTime = time;
+    if (state.screen === "map") {
+      render();
+    }
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+
+/* =========================
+   INIT
+========================= */
+
+preloadBoards();
+startAnimationLoop();
+setScreen("language");

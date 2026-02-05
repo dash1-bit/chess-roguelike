@@ -24,25 +24,36 @@
       }
 
       #wrap {
+        width: 100%;
         min-height: 100vh;
         display: flex;
         align-items: center;
         justify-content: center;
         flex-direction: column;
         gap: 10px;
-        padding: 16px;
+        padding: 12px;
+        box-sizing: border-box;
       }
 
       #gameCanvas {
-        width: min(96vw, 900px);
-        height: min(70vh, 600px);
+        width: 100%;
+        max-width: 900px;
+        aspect-ratio: 3 / 2;
+        height: auto;
         background: #14161c;
         border: 2px solid #2d3340;
         border-radius: 12px;
+        display: block;
+        touch-action: manipulation;
+      }
+
+      #ui, #status {
+        width: 100%;
+        max-width: 900px;
+        box-sizing: border-box;
       }
 
       #ui {
-        width: min(96vw, 900px);
         display: flex;
         flex-wrap: wrap;
         gap: 8px;
@@ -83,10 +94,16 @@
       }
 
       #status {
-        width: min(96vw, 900px);
         min-height: 24px;
         text-align: center;
         color: var(--muted);
+      }
+
+      @media (max-width: 600px) {
+        button {
+          flex: 1 1 45%;
+          font-size: 14px;
+        }
       }
     </style>
   </head>
